@@ -1,0 +1,94 @@
+# Spadia - Sistem Pelaporan Perjalanan Dinas, BPS Provinsi Kalimantan Timur
+
+## Stack
+- Laravel 13, PHP 8.5, PostgreSQL 18
+- Blade, Tailwind (versi yang terpasang oleh Breeze, jangan di-upgrade), Alpine.js
+- Tanpa TypeScript, React, Vue, atau Livewire
+- Jangan tambah package tanpa izin
+
+## Lingkungan
+- Sistem operasi Windows, terminal PowerShell, Command Prompt
+- Jangan pakai perintah Linux (ls -la, grep, cat, rm -rf, touch)
+- Gunakan perintah PowerShell, misalnya Get-ChildItem
+- Untuk membaca dan mencari file, pakai tool bawaan Cline, bukan terminal
+
+## Role dan hak akses
+- ADMIN: kelola pegawai, kode anggaran, standar biaya; buat surat tugas; lihat semua laporan; cetak PDF
+- USER (pelaksana): lihat tugas miliknya, isi realisasi, unggah bukti dan GPS
+- KEUANGAN: bandingkan rencana dan realisasi, setujui atau minta revisi, cetak PDF
+- Tidak ada registrasi publik
+- Hak akses dicek di server (middleware dan policy), bukan hanya menyembunyikan menu
+
+## Database (ikuti persis, jangan tambah tabel atau kolom bisnis tanpa izin)
+- users: id, nama, email, password, role, nip, jabatan
+- kode_anggaran: id, kode_pok, uraian, pagu_anggaran
+- perjalanan_dinas: id, no_st, perihal, tanggal_mulai, tanggal_selesai, status (DRAFT, BERJALAN, SELESAI), pelaksana_id
+- baris_matriks: id, perjalanan_id, kode_anggaran_id, kegiatan, tujuan, jumlah_oh, uh_rencana, representatif_rencana, transport_rencana, penginapan_rencana, uh_realisasi, transport_realisasi, penginapan_realisasi, catatan_realisasi
+- dokumen: id, perjalanan_id, jenis (BILL_HOTEL, TIKET, SPPD_BERTTD, FOTO), file_path, latitude, longitude, device_timestamp
+- verifikasi: id, perjalanan_id, verifikator_id, status (PENDING, DISETUJUI, REVISI), catatan, verified_at
+- Kolom bawaan Laravel (timestamps, remember_token, dll.) boleh ada
+- Standar biaya disebut di PRD tetapi belum ada di ERD: tanyakan dulu sebelum membuatnya
+
+## Detail tabel standar_biaya
+- id: bigint, primary key
+- nama_kab_kota: string(100), wajib
+- provinsi: string(100), wajib, default "Kalimantan Timur"
+- uang_harian: decimal(15,2), wajib, minimal 0, per orang per hari
+- penginapan: decimal(15,2), wajib, minimal 0, batas tertinggi per orang per malam
+- created_at, updated_at: timestamps
+- Unik: gabungan nama_kab_kota + provinsi
+- Hanya ADMIN yang bisa tambah, ubah, hapus
+
+## Aturan kode
+- Nama tabel dan kolom sesuai ERD; set $table di model bila perlu
+- Validasi memakai FormRequest
+- Uang: decimal(15,2), jangan float
+- Latitude dan longitude: decimal(10,7)
+- Status, role, dan jenis dokumen memakai PHP Enum
+- Total dihitung di server, jangan percaya angka dari form
+- Simpan data berantai dalam DB transaction
+- Controller tipis; logika perhitungan di class terpisah
+- Setiap fitur disertai feature test, termasuk test akses ditolak
+
+## Upload bukti
+- Simpan di disk privat (storage/app/private), jangan di public/
+- Unduh lewat route yang memeriksa hak akses
+- Terima jpg, jpeg, png, pdf; maksimal 5 MB
+- Latitude, longitude, dan waktu perangkat wajib direkam
+
+## UI
+Login (split-screen)
+- Kiri: gambar public/images/login-ilustrasi.webp dengan logo di kiri atas
+- Kanan: judul "Masuk", input email (ikon amplop), password (tombol lihat), link "Lupa password?", tombol lebar penuh
+- Tanpa register dan login Google, Apple, atau Facebook
+- Di HP hanya tampil form
+
+Layout aplikasi
+- Sidebar navy 240px: logo, menu berikon, menu aktif berlatar putih, profil dan logout di bawah
+- Di HP sidebar disembunyikan, dibuka dengan tombol
+
+Halaman tabel
+- Atas: judul, pencarian, filter, tombol "Tambah"
+- Tabel: header berlatar abu muda, garis antar baris, ikon aksi lihat, ubah, hapus/nonaktifkan
+- Bawah: "Menampilkan 1-10 dari N" dan paginasi
+
+Dashboard
+- 4 kartu angka: Pagu, Terpakai, Sisa, Menunggu Verifikasi
+- Di bawahnya tabel perjalanan terbaru dengan badge status
+- Grafik belum dibuat
+
+Umum
+- Bahasa Indonesia, rupiah rata kanan (Rp 1.000.000)
+- Pakai komponen Blade yang sama di semua halaman
+- Responsif, terutama form unggah di HP
+
+## PDF
+- Times New Roman 12pt, spasi 1.5, margin 4-4-3-3 cm (atas, kiri, bawah, kanan)
+
+## Cara kerja
+- Kerjakan hanya tugas yang diminta
+- Jelaskan rencana dan tunggu persetujuan sebelum mengubah file
+- Jika aturan tidak jelas atau bertentangan, tanyakan, jangan menebak
+- Jangan baca vendor, node_modules, atau isi .env
+- Jangan jalankan migrate:fresh, hapus file, atau git push tanpa izin
+- Setelah selesai, sebutkan file yang diubah dan cara mengetesnya

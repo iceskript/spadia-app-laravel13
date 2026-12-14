@@ -1,0 +1,28 @@
+<?php
+
+use App\Enums\StatusPerjalanan;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('perjalanan_dinas', function (Blueprint $table) {
+            $table->id();
+            $table->string('no_st')->unique();
+            $table->string('perihal');
+            $table->date('tanggal_mulai');
+            $table->date('tanggal_selesai');
+            $table->string('status')->default(StatusPerjalanan::DRAFT->value);
+            $table->foreignId('pelaksana_id')->constrained('users')->onDelete('restrict');
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('perjalanan_dinas');
+    }
+};
