@@ -1,11 +1,12 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard Admin</title>
-</head>
-<body>
-    <h1>Dashboard Admin</h1>
-    <p>Selamat datang, Admin.</p>
-</body>
-</html>
+<x-app-layout headerTitle="{{ __('Dashboard Admin') }}">
+    <div class="py-6">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-slate-900">
+                    <h1 class="text-lg font-medium">{{ __('Selamat datang, Admin') }}</h1>
+                    <p class="mt-1 text-slate-600">{{ __('Halaman utama untuk pengelolaan sistem.') }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
