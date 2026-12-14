@@ -26,9 +26,32 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
 
+        if (! $request->user()->is_active) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return back()->withErrors([
+                'email' => 'Akun Anda tidak aktif. Silakan hubungi administrator.',
+            ]);
+        }
+
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended($this->redirectByRole($request->user()));
+    }
+
+    /**
+     * Tentukan tujuan redirect berdasarkan role pengguna.
+     */
+    protected function redirectByRole($user): string
+    {
+        return match ($user->role->value) {
+            'ADMIN' => route('dashboard.admin'),
+            'USER' => route('dashboard.user'),
+            'KEUANGAN' => route('dashboard.keuangan'),
+            default => route('dashboard'),
+        };
     }
 
     /**

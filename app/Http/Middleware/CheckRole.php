@@ -22,7 +22,7 @@ class CheckRole
             abort(403, 'Akses ditolak. Harap login terlebih dahulu.');
         }
 
-        if (! in_array($user->role, $roles, true)) {
+        if (! in_array($user->role->value, $roles, true)) {
             abort(403, 'Akses ditolak. Role Anda tidak diizinkan untuk halaman ini.');
         }
 

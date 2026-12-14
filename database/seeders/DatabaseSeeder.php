@@ -16,33 +16,50 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // ADMIN
-        User::factory()->create([
-            'nama' => 'Administrator',
-            'email' => 'admin@spadia.bps.go.id',
-            'nip' => '198001010001',
-            'jabatan' => 'Kepala BPS',
-            'role' => UserRole::ADMIN,
+        if (! app()->environment('local')) {
+            return;
+        }
+
+        $this->createOrUpdateUser([
+            'nama'     => 'Administrator',
+            'email'    => 'admin@spadia.bps.go.id',
+            'nip'      => '198001010001',
+            'jabatan'  => 'Kepala BPS',
+            'role'     => UserRole::ADMIN,
+            'password' => bcrypt('password'),
         ]);
 
-        // USER (pelaksana)
-        User::factory()->create([
-            'nama' => 'Pelaksana Perjalanan Dinas',
-            'email' => 'user@spadia.bps.go.id',
-            'nip' => '198501010002',
-            'jabatan' => 'Pegawai',
-            'role' => UserRole::USER,
+        $this->createOrUpdateUser([
+            'nama'     => 'Pelaksana Perjalanan Dinas',
+            'email'    => 'user@spadia.bps.go.id',
+            'nip'      => '198501010002',
+            'jabatan'  => 'Pegawai',
+            'role'     => UserRole::USER,
+            'password' => bcrypt('password'),
         ]);
 
-        // KEUANGAN
-        User::factory()->create([
-            'nama' => 'Officer Keuangan',
-            'email' => 'keuangan@spadia.bps.go.id',
-            'nip' => '198201010003',
-            'jabatan' => 'Kepala Bagian Keuangan',
-            'role' => UserRole::KEUANGAN,
+        $this->createOrUpdateUser([
+            'nama'     => 'Officer Keuangan',
+            'email'    => 'keuangan@spadia.bps.go.id',
+            'nip'      => '198201010003',
+            'jabatan'  => 'Kepala Bagian Keuangan',
+            'role'     => UserRole::KEUANGAN,
+            'password' => bcrypt('password'),
         ]);
 
         $this->call(StandarBiayaSeeder::class);
+    }
+
+    /**
+     * Create or update a user by email (idempotent).
+     */
+    protected function createOrUpdateUser(array $attributes): void
+    {
+        $email = $attributes['email'];
+
+        User::updateOrCreate(
+            ['email' => $email],
+            $attributes
+        );
     }
 }

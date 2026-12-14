@@ -11,6 +11,8 @@ class Dokumen extends Model
 {
     use HasFactory;
 
+    protected $table = 'dokumen';
+
     protected $fillable = ['perjalanan_id', 'jenis', 'file_path', 'latitude', 'longitude', 'device_timestamp'];
 
     protected function casts(): array

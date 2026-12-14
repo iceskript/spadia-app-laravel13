@@ -9,6 +9,8 @@ class StandarBiaya extends Model
 {
     use HasFactory;
 
+    protected $table = 'standar_biaya';
+
     protected $fillable = ['nama_kab_kota', 'provinsi', 'uang_harian', 'penginapan'];
 
     protected function casts(): array
@@ -17,5 +19,10 @@ class StandarBiaya extends Model
             'uang_harian' => 'decimal:2',
             'penginapan' => 'decimal:2',
         ];
+    }
+
+    public function barisMatriks()
+    {
+        return $this->hasMany(BarisMatriks::class, 'standar_biaya_id');
     }
 }

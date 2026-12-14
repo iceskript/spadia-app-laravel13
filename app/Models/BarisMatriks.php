@@ -10,8 +10,10 @@ class BarisMatriks extends Model
 {
     use HasFactory;
 
+    protected $table = 'baris_matriks';
+
     protected $fillable = [
-        'perjalanan_id', 'kode_anggaran_id', 'kegiatan', 'tujuan', 'jumlah_oh',
+        'perjalanan_id', 'kode_anggaran_id', 'standar_biaya_id', 'kegiatan', 'tujuan', 'jumlah_oh',
         'uh_rencana', 'representatif_rencana', 'transport_rencana', 'penginapan_rencana',
         'uh_realisasi', 'transport_realisasi', 'penginapan_realisasi', 'catatan_realisasi',
     ];
@@ -37,5 +39,10 @@ class BarisMatriks extends Model
     public function kodeAnggaran()
     {
         return $this->belongsTo(KodeAnggaran::class, 'kode_anggaran_id');
+    }
+
+    public function standarBiaya()
+    {
+        return $this->belongsTo(StandarBiaya::class, 'standar_biaya_id');
     }
 }

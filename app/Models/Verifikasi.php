@@ -12,6 +12,8 @@ class Verifikasi extends Model
 {
     use HasFactory;
 
+    protected $table = 'verifikasi';
+
     protected function casts(): array
     {
         return [

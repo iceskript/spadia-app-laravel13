@@ -12,6 +12,8 @@ class PerjalananDinas extends Model
 {
     use HasFactory;
 
+    protected $table = 'perjalanan_dinas';
+
     protected $fillable = ['no_st', 'perihal', 'tanggal_mulai', 'tanggal_selesai', 'status', 'pelaksana_id'];
 
     protected function casts(): array

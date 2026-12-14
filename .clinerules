@@ -23,7 +23,7 @@
 - users: id, nama, email, password, role, nip, jabatan
 - kode_anggaran: id, kode_pok, uraian, pagu_anggaran
 - perjalanan_dinas: id, no_st, perihal, tanggal_mulai, tanggal_selesai, status (DRAFT, BERJALAN, SELESAI), pelaksana_id
-- baris_matriks: id, perjalanan_id, kode_anggaran_id, kegiatan, tujuan, jumlah_oh, uh_rencana, representatif_rencana, transport_rencana, penginapan_rencana, uh_realisasi, transport_realisasi, penginapan_realisasi, catatan_realisasi
+- baris_matriks: id, perjalanan_id, kode_anggaran_id, standar_biaya_id, kegiatan, tujuan, jumlah_oh, uh_rencana, representatif_rencana, transport_rencana, penginapan_rencana, uh_realisasi, transport_realisasi, penginapan_realisasi, catatan_realisasi
 - dokumen: id, perjalanan_id, jenis (BILL_HOTEL, TIKET, SPPD_BERTTD, FOTO), file_path, latitude, longitude, device_timestamp
 - verifikasi: id, perjalanan_id, verifikator_id, status (PENDING, DISETUJUI, REVISI), catatan, verified_at
 - Kolom bawaan Laravel (timestamps, remember_token, dll.) boleh ada

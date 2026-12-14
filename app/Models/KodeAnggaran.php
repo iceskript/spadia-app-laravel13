@@ -9,6 +9,8 @@ class KodeAnggaran extends Model
 {
     use HasFactory;
 
+    protected $table = 'kode_anggaran';
+
     protected $fillable = ['kode_pok', 'uraian', 'pagu_anggaran'];
 
     protected function casts(): array
