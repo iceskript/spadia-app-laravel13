@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\StatusPerjalanan;
+use App\Support\Uang;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -42,6 +43,34 @@ class PerjalananDinas extends Model
 
     public function verifikasi()
     {
-        return $this->hasOne(Verifikasi::class, 'perjalanan_id');
+        return $this->hasMany(Verifikasi::class, 'perjalanan_id');
+    }
+
+    public function verifikasiTerbaru()
+    {
+        return $this->hasOne(Verifikasi::class, 'perjalanan_id')->latestOfMany();
+    }
+
+    public function getTotalRencanaAttribute(): int
+    {
+        $sen = $this->barisMatriks->sum(
+            fn (BarisMatriks $baris) => Uang::keSen($baris->uh_rencana)
+                + Uang::keSen($baris->representatif_rencana)
+                + Uang::keSen($baris->transport_rencana)
+                + Uang::keSen($baris->penginapan_rencana)
+        );
+
+        return (int) $sen;
+    }
+
+    public function getTotalRealisasiAttribute(): int
+    {
+        $sen = $this->barisMatriks->sum(
+            fn (BarisMatriks $baris) => Uang::keSen($baris->uh_realisasi)
+                + Uang::keSen($baris->transport_realisasi)
+                + Uang::keSen($baris->penginapan_realisasi)
+        );
+
+        return (int) $sen;
     }
 }

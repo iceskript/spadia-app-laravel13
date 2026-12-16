@@ -3,95 +3,45 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\SaveStandarBiayaRequest;
 use App\Models\StandarBiaya;
-use App\Enums\UserRole;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Gate;
 
 class StandarBiayaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        Gate::authorize('standarBiaya.view');
-
-        $standarBiaya = StandarBiaya::orderBy('nama_kab_kota')->paginate(10);
-
-        return view('admin.standar-biaya.index', compact('standarBiaya'));
+        return redirect()->route('admin.referensi-data.index', ['jenis' => 'standar-biaya', ...$request->only('q')]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        Gate::authorize('standarBiaya.create');
-
-        return view('admin.standar-biaya.create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        Gate::authorize('standarBiaya.create');
-
-        $validated = $request->validate([
-            'nama_kab_kota' => 'required|string|max:100',
-            'provinsi' => 'required|string|max:100',
-            'uang_harian' => 'required|numeric|min:0',
-            'penginapan' => 'required|numeric|min:0',
-        ]);
-
-        StandarBiaya::create($validated);
-
-        return redirect()->route('admin.standar-biaya.index')
-            ->with('success', 'Standar biaya berhasil ditambahkan.');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(StandarBiaya $standarBiaya)
     {
-        Gate::authorize('standarBiaya.update');
-
-        return view('admin.standar-biaya.edit', compact('standarBiaya'));
+        return redirect()->route('admin.referensi-data.index', ['jenis' => 'standar-biaya', 'edit-jenis' => 'standar-biaya', 'edit' => $standarBiaya->id]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, StandarBiaya $standarBiaya)
+    public function store(SaveStandarBiayaRequest $request): RedirectResponse
     {
-        Gate::authorize('standarBiaya.update');
+        StandarBiaya::create($request->validated());
 
-        $validated = $request->validate([
-            'nama_kab_kota' => 'required|string|max:100',
-            'provinsi' => 'required|string|max:100',
-            'uang_harian' => 'required|numeric|min:0',
-            'penginapan' => 'required|numeric|min:0',
-        ]);
-
-        $standarBiaya->update($validated);
-
-        return redirect()->route('admin.standar-biaya.index')
-            ->with('success', 'Standar biaya berhasil diperbarui.');
+        return redirect()->route('admin.referensi-data.index', ['jenis' => 'standar-biaya'])->with('success', 'Standar biaya berhasil ditambahkan.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(StandarBiaya $standarBiaya)
+    public function update(SaveStandarBiayaRequest $request, StandarBiaya $standarBiaya): RedirectResponse
     {
-        Gate::authorize('standarBiaya.delete');
+        $standarBiaya->update($request->validated());
+
+        return redirect()->route('admin.referensi-data.index', ['jenis' => 'standar-biaya'])->with('success', 'Standar biaya berhasil diperbarui.');
+    }
+
+    public function destroy(StandarBiaya $standarBiaya): RedirectResponse
+    {
+        if ($standarBiaya->barisMatriks()->exists()) {
+            return redirect()->route('admin.referensi-data.index', ['jenis' => 'standar-biaya'])->with('error', 'Standar biaya tidak dapat dihapus karena sudah dipakai pada laporan.');
+        }
 
         $standarBiaya->delete();
 
-        return redirect()->route('admin.standar-biaya.index')
-            ->with('success', 'Standar biaya berhasil dihapus.');
+        return redirect()->route('admin.referensi-data.index', ['jenis' => 'standar-biaya'])->with('success', 'Standar biaya berhasil dihapus.');
     }
 }

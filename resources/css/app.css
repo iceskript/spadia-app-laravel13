@@ -1,3 +1,155 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+    font-family: 'IBM Plex Sans', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: transparent;
+    transition: background-color 180ms ease, display 180ms ease, overlay 180ms ease;
+    transition-behavior: allow-discrete;
+}
+
+dialog.travel-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    max-height: 92dvh;
+    opacity: 1;
+}
+
+dialog.travel-dialog[open]::backdrop {
+    background-color: rgb(15 23 42 / 55%);
+}
+
+dialog.travel-dialog {
+    opacity: 0;
+    transition: opacity 180ms ease, transform 180ms ease, display 180ms ease, overlay 180ms ease;
+    transition-behavior: allow-discrete;
+}
+
+@starting-style {
+    dialog.travel-dialog[open] {
+        opacity: 0;
+    }
+
+    dialog.travel-dialog[open]::backdrop {
+        background-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog.travel-dialog {
+        transform: translateY(0.65rem) scale(0.985);
+    }
+
+    dialog.travel-dialog[open] {
+        transform: translateY(0) scale(1);
+    }
+
+    @starting-style {
+        dialog.travel-dialog[open] {
+            transform: translateY(0.65rem) scale(0.985);
+        }
+    }
+}
+
+#profile-popover {
+    position: fixed;
+    inset: 4.5rem 1.25rem auto auto;
+    margin: 0;
+    max-inline-size: calc(100vw - 2rem);
+    transition: opacity 140ms ease, transform 140ms ease, display 140ms ease, overlay 140ms ease;
+    transition-behavior: allow-discrete;
+}
+
+#profile-popover:not(:popover-open) {
+    opacity: 0;
+    transform: none;
+}
+
+#profile-popover:popover-open {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #profile-popover:not(:popover-open) {
+        transform: translateY(-0.25rem);
+    }
+
+    #profile-popover:popover-open {
+        transform: translateY(0);
+    }
+
+    @starting-style {
+        #profile-popover:popover-open {
+            opacity: 0;
+            transform: translateY(-0.25rem);
+        }
+    }
+}
+
+.app-shell button:not(:disabled) {
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .app-shell button:not(:disabled):hover {
+        transform: translateY(-1px);
+    }
+
+    .app-shell button:not(:disabled):active {
+        transform: translateY(0) scale(0.985);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    dialog.travel-dialog,
+    #profile-popover,
+    .app-shell button {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+#notifications-popover {
+    position: fixed;
+    inset: 4.5rem 1rem auto auto;
+}
+
+@media (max-width: 640px) {
+    dialog.travel-dialog[open] {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        max-height: 100dvh;
+        height: 100dvh;
+        margin: 0;
+        border-radius: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    #profile-popover {
+        inset-inline: 1rem;
+        inset-block-start: 4.25rem;
+        inline-size: auto;
+    }
+}

@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ProfileTest extends TestCase
@@ -41,6 +43,25 @@ class ProfileTest extends TestCase
         $this->assertSame('Test User', $user->nama);
         $this->assertSame('test@example.com', $user->email);
         $this->assertNull($user->email_verified_at);
+    }
+
+    public function test_profile_photo_can_be_uploaded_and_viewed_privately(): void
+    {
+        Storage::fake('local');
+        $user = User::factory()->create();
+        $avatar = UploadedFile::fake()->createWithContent('profile.png', base64_decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jP3sAAAAASUVORK5CYII='
+        ));
+
+        $this->actingAs($user)->patch('/profile', [
+            'nama' => $user->nama,
+            'email' => $user->email,
+            'avatar' => $avatar,
+        ])->assertRedirect('/profile')->assertSessionHasNoErrors();
+
+        $this->assertNotNull($user->fresh()->avatar_path);
+        Storage::disk('local')->assertExists($user->fresh()->avatar_path);
+        $this->actingAs($user)->get(route('profile.photo'))->assertOk();
     }
 
     public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void

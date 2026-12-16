@@ -1,29 +1,18 @@
-<x-app-layout headerTitle="{{ __('Profile') }}">
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-slate-900">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
-
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
-            </div>
+<x-app-layout headerTitle="Profil Saya">
+    <div class="mx-auto max-w-3xl space-y-5">
+        <div class="border-b border-slate-200 pb-5">
+            <p class="text-sm font-medium text-slate-600">Pengaturan akun</p>
+            <h2 class="mt-1 text-2xl font-semibold tracking-tight text-slate-950">Profil Saya</h2>
+            <p class="mt-1 text-sm text-slate-600">Kelola informasi akun dan keamanan akses Anda.</p>
         </div>
+        <section class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+            @include('profile.partials.update-profile-information-form')
+        </section>
+        <section class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+            @include('profile.partials.update-password-form')
+        </section>
+        <section class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+            @include('profile.partials.delete-user-form')
+        </section>
     </div>
 </x-app-layout>

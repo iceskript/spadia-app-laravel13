@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['nama', 'email', 'nip', 'jabatan', 'role', 'password', 'is_active'])]
+#[Fillable(['nama', 'email', 'nip', 'jabatan', 'role', 'password', 'is_active', 'avatar_path'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -30,6 +30,12 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'role' => UserRole::class,
+            'is_active' => 'boolean',
         ];
+    }
+
+    public function perjalananDinas()
+    {
+        return $this->hasMany(PerjalananDinas::class, 'pelaksana_id');
     }
 }

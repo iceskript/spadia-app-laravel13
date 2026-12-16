@@ -13,15 +13,12 @@ class Dokumen extends Model
 
     protected $table = 'dokumen';
 
-    protected $fillable = ['perjalanan_id', 'jenis', 'file_path', 'latitude', 'longitude', 'device_timestamp'];
+    protected $fillable = ['perjalanan_id', 'jenis', 'file_path'];
 
     protected function casts(): array
     {
         return [
             'jenis' => JenisDokumen::class,
-            'latitude' => 'decimal:7',
-            'longitude' => 'decimal:7',
-            'device_timestamp' => 'datetime',
         ];
     }
 

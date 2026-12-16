@@ -13,16 +13,16 @@ class StandarBiaya extends Model
 
     protected $fillable = ['nama_kab_kota', 'provinsi', 'uang_harian', 'penginapan'];
 
+    public function barisMatriks()
+    {
+        return $this->hasMany(BarisMatriks::class, 'standar_biaya_id');
+    }
+
     protected function casts(): array
     {
         return [
             'uang_harian' => 'decimal:2',
             'penginapan' => 'decimal:2',
         ];
-    }
-
-    public function barisMatriks()
-    {
-        return $this->hasMany(BarisMatriks::class, 'standar_biaya_id');
     }
 }

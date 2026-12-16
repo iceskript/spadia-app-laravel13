@@ -27,6 +27,11 @@ class Verifikasi extends Model
         return $this->belongsTo(PerjalananDinas::class, 'perjalanan_id');
     }
 
+    public function perjalananDinas()
+    {
+        return $this->perjalanan();
+    }
+
     public function verifikator()
     {
         return $this->belongsTo(User::class, 'verifikator_id');

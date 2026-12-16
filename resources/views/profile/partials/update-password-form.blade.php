@@ -1,48 +1,22 @@
 <section>
     <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Update Password') }}
-        </h2>
-
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __('Ensure your account is using a long, random password to stay secure.') }}
-        </p>
+        <h2 class="text-lg font-semibold text-slate-900">Kata sandi</h2>
+        <p class="mt-1 text-sm text-slate-600">Untuk mengubah kata sandi, kirim tautan aman ke email akun Anda.</p>
     </header>
 
-    <form method="post" action="{{ route('password.update') }}" class="mt-6 space-y-6">
+    <div class="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
+        <p class="text-sm text-slate-700">Tautan perubahan akan dikirim ke <span class="font-medium">{{ $user->email }}</span>. Anda perlu membuka tautan tersebut sebelum membuat kata sandi baru.</p>
+    </div>
+
+    <form method="post" action="{{ route('profile.password-reset-link') }}" class="mt-5">
         @csrf
-        @method('put')
-
-        <div>
-            <x-input-label for="update_password_current_password" :value="__('Current Password')" />
-            <x-text-input id="update_password_current_password" name="current_password" type="password" class="mt-1 block w-full" autocomplete="current-password" />
-            <x-input-error :messages="$errors->updatePassword->get('current_password')" class="mt-2" />
-        </div>
-
-        <div>
-            <x-input-label for="update_password_password" :value="__('New Password')" />
-            <x-text-input id="update_password_password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password')" class="mt-2" />
-        </div>
-
-        <div>
-            <x-input-label for="update_password_password_confirmation" :value="__('Confirm Password')" />
-            <x-text-input id="update_password_password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" autocomplete="new-password" />
-            <x-input-error :messages="$errors->updatePassword->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
-
-            @if (session('status') === 'password-updated')
-                <p
-                    x-data="{ show: true }"
-                    x-show="show"
-                    x-transition
-                    x-init="setTimeout(() => show = false, 2000)"
-                    class="text-sm text-gray-600"
-                >{{ __('Saved.') }}</p>
-            @endif
-        </div>
+        <button type="submit" class="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-100">Kirim tautan ubah kata sandi</button>
     </form>
+
+    @if (session('status') === 'password-reset-link-sent')
+        <p class="mt-3 text-sm font-medium text-emerald-700" role="status">Tautan ubah kata sandi sudah dikirim. Periksa email Anda.</p>
+    @endif
+    @if (session('password-reset-error'))
+        <p class="mt-3 text-sm font-medium text-rose-700" role="alert">{{ session('password-reset-error') }}</p>
+    @endif
 </section>
