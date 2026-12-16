@@ -14,6 +14,28 @@
         @endforeach
     </section>
 
+    @php
+        $usedPercent = $pagu > 0 ? min(100, round(($terpakai / $pagu) * 100)) : 0;
+        $pendingPercent = min(100, $menungguVerifikasi * 10);
+    @endphp
+    <section class="grid gap-4 lg:grid-cols-[1.5fr_1fr]" aria-labelledby="statistik-heading">
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+                <div><h2 id="statistik-heading" class="font-bold text-slate-900">Grafik statistik anggaran</h2><p class="mt-1 text-xs text-slate-500">Perbandingan pagu dan dana yang sudah terpakai.</p></div>
+                <span class="rounded-full bg-violet-50 px-3 py-1 text-xs font-bold text-violet-700">{{ $usedPercent }}%</span>
+            </div>
+            <div class="mt-6 space-y-5">
+                <div><div class="mb-2 flex justify-between text-sm"><span class="font-medium text-slate-700">Pagu anggaran</span><span class="font-semibold text-slate-900">{{ \App\Support\Uang::rupiahDariSen($pagu) }}</span></div><div class="h-3 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-slate-400" style="width: 100%"></div></div></div>
+                <div><div class="mb-2 flex justify-between text-sm"><span class="font-medium text-slate-700">Pagu terpakai</span><span class="font-semibold text-violet-700">{{ \App\Support\Uang::rupiahDariSen($terpakai) }}</span></div><div class="h-3 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-violet-500" style="width: {{ $usedPercent }}%"></div></div></div>
+            </div>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-start justify-between gap-4"><div><h2 class="font-bold text-slate-900">Menunggu verifikasi</h2><p class="mt-1 text-xs text-slate-500">Laporan yang perlu ditinjau keuangan.</p></div><span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700">{{ number_format($menungguVerifikasi, 0, ',', '.') }}</span></div>
+            <div class="mt-7 h-3 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full bg-amber-500" style="width: {{ $pendingPercent }}%"></div></div>
+            <a href="{{ auth()->user()->role === \App\Enums\UserRole::USER ? route('perjalanan-saya') : route('verifikasi.index') }}" class="mt-5 inline-flex text-sm font-semibold text-slate-700 hover:underline">Lihat laporan terkait →</a>
+        </article>
+    </section>
+
     <section class="rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
             <div>

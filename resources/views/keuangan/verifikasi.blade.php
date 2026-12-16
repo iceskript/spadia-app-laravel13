@@ -93,7 +93,7 @@
 
                         @if (auth()->user()->role->value === 'KEUANGAN')
                         <section class="grid gap-4 border-t border-slate-200 pt-5 md:grid-cols-2">
-                            <form method="POST" action="{{ route('verifikasi.aksi', [$laporan, 'setujui']) }}" class="space-y-3">
+                            <form method="POST" action="{{ route('verifikasi.aksi', [$laporan, 'setujui']) }}" class="space-y-3" data-confirm="Setujui laporan ini? Pastikan seluruh dokumen dan realisasi sudah benar.">
                                 @csrf
                                 <h2 class="font-bold text-slate-900">Setujui laporan</h2>
                                 <label for="catatan-setujui-{{ $item->id }}" class="block text-sm font-medium text-slate-700">Catatan verifikator <span class="text-red-600">*</span></label>
@@ -101,7 +101,7 @@
                                 <p id="catatan-hint-{{ $item->id }}" class="text-xs text-slate-500">Catatan wajib diisi untuk menyimpan keputusan.</p>
                                 <button class="min-h-11 rounded-xl bg-emerald-700 px-5 text-sm font-semibold text-white hover:bg-emerald-800">Setujui</button>
                             </form>
-                            <form method="POST" action="{{ route('verifikasi.aksi', [$laporan, 'revisi']) }}" class="space-y-3">
+                            <form method="POST" action="{{ route('verifikasi.aksi', [$laporan, 'revisi']) }}" class="space-y-3" data-confirm="Kirim permintaan revisi untuk laporan ini?">
                                 @csrf
                                 <h2 class="font-bold text-slate-900">Minta revisi</h2>
                                 <label for="catatan-revisi-{{ $item->id }}" class="block text-sm font-medium text-slate-700">Catatan revisi <span class="text-red-600">*</span></label>

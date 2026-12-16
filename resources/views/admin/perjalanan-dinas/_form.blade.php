@@ -163,9 +163,9 @@
                                     <td class="p-2"><input x-model="row.tujuan" :name="`rows[${index}][tujuan]`" required class="min-h-10 w-36 rounded-lg border-slate-300 text-xs" aria-label="Tujuan"></td>
                                     <td class="p-2"><input x-model.number="row.jumlah_oh" :name="`rows[${index}][jumlah_oh]`" type="number" min="1" required class="min-h-10 w-20 rounded-lg border-slate-300 text-xs" aria-label="Jumlah orang-hari"></td>
                                     <td class="whitespace-nowrap px-3 py-2 font-semibold text-slate-700" x-text="'Rp ' + Math.round(uangHarian(row)).toLocaleString('id-ID')"></td>
-                                    <td class="p-2"><input x-model="row.representatif_rencana" :name="`rows[${index}][representatif_rencana]`" type="number" min="0" step="0.01" class="min-h-10 w-28 rounded-lg border-slate-300 text-xs" aria-label="Representatif"></td>
-                                    <td class="p-2"><input x-model="row.transport_rencana" :name="`rows[${index}][transport_rencana]`" type="number" min="0" step="0.01" class="min-h-10 w-28 rounded-lg border-slate-300 text-xs" aria-label="Transport"></td>
-                                    <td class="p-2"><input x-model="row.penginapan_rencana" :name="`rows[${index}][penginapan_rencana]`" type="number" min="0" step="0.01" class="min-h-10 w-28 rounded-lg border-slate-300 text-xs" aria-label="Penginapan"></td>
+                                    <td class="p-2"><input x-model="row.representatif_rencana" :name="`rows[${index}][representatif_rencana]`" type="text" inputmode="numeric" data-currency-input min="0" class="min-h-10 w-32 rounded-lg border-slate-300 text-xs" aria-label="Representatif"></td>
+                                    <td class="p-2"><input x-model="row.transport_rencana" :name="`rows[${index}][transport_rencana]`" type="text" inputmode="numeric" data-currency-input min="0" class="min-h-10 w-32 rounded-lg border-slate-300 text-xs" aria-label="Transport"></td>
+                                    <td class="p-2"><input x-model="row.penginapan_rencana" :name="`rows[${index}][penginapan_rencana]`" type="text" inputmode="numeric" data-currency-input min="0" class="min-h-10 w-32 rounded-lg border-slate-300 text-xs" aria-label="Penginapan"></td>
                                     <td class="p-2">
                                         <button type="button" @click="rows.splice(index, 1)" :disabled="rows.length === 1" class="min-h-10 rounded-lg px-3 text-red-700 hover:bg-red-50 disabled:opacity-40" :aria-label="`Hapus baris ${index + 1}`">
                                             Hapus
@@ -183,8 +183,8 @@
                 <section class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
                     <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div>
-                            <h3 class="text-base font-semibold text-slate-900">Bukti perjalanan <span class="text-sm font-normal text-slate-500">(opsional saat membuat draft)</span></h3>
-                            <p class="mt-1 max-w-2xl text-sm text-slate-600">Lampirkan foto atau PDF kuitansi hotel, tiket, foto kegiatan, atau dokumen SPPD sebagai bukti perjalanan.</p>
+                            <h3 class="text-base font-semibold text-slate-900">Bukti perjalanan <span class="text-sm font-normal text-red-600">(wajib)</span></h3>
+                            <p class="mt-1 max-w-2xl text-sm text-slate-600">Lampirkan file yang tersedia pada kolom yang sesuai. Setiap lampiran wajib diisi sebelum menyimpan laporan.</p>
                         </div>
                     </div>
 
@@ -192,12 +192,12 @@
                         @foreach ([['Bukti tagihan hotel', 'BILL_HOTEL'], ['Tiket perjalanan', 'TIKET'], ['Foto kegiatan', 'FOTO'], ['Dokumen SPPD', 'SPPD_BERTTD']] as $index => [$label, $kind])
                             <div>
                                 <input type="hidden" name="dokumen[{{ $index }}][jenis]" value="{{ $kind }}">
-                                <label for="dokumen-{{ $index }}" class="mb-1.5 block text-sm font-medium text-slate-700">{{ $label }}</label>
-                                <input id="dokumen-{{ $index }}" name="dokumen[{{ $index }}][file]" type="file" accept="{{ $kind === 'SPPD_BERTTD' ? 'image/jpeg,image/png,image/webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'image/jpeg,image/png,image/webp,application/pdf' }}" class="min-h-11 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-slate-700 hover:file:bg-slate-200">
+                                <label for="dokumen-{{ $index }}" class="mb-1.5 block text-sm font-medium text-slate-700">{{ $label }} <span class="text-red-600">*</span></label>
+                                <input id="dokumen-{{ $index }}" name="dokumen[{{ $index }}][file]" type="file" required accept="{{ $kind === 'SPPD_BERTTD' ? 'image/jpeg,image/png,image/webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'image/jpeg,image/png,image/webp,application/pdf' }}" class="min-h-11 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-slate-700 hover:file:bg-slate-200">
                             </div>
                         @endforeach
                     </div>
-                    <p class="mt-3 text-xs text-slate-500">JPG, PNG, WebP, PDF; DOCX untuk dokumen SPPD. Maks. 5 MB per file. Bukti juga dapat dilengkapi setelah laporan diterbitkan.</p>
+                    <p class="mt-3 text-xs text-slate-500">JPG, PNG, WebP, PDF; DOCX untuk dokumen SPPD. Maks. 5 MB per file.</p>
                 </section>
             @endunless
 

@@ -86,14 +86,13 @@
                                                class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                                                 Ubah
                                             </a>
-                                            <form method="POST" action="{{ route('admin.perjalanan-dinas.terbitkan', $laporan) }}">
+                                            <form method="POST" action="{{ route('admin.perjalanan-dinas.terbitkan', $laporan) }}" data-confirm="Terbitkan laporan ini agar pelaksana dapat mengisi realisasi?">
                                                 @csrf
                                                 <button class="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-700">
                                                     Terbitkan
                                                 </button>
                                             </form>
-                                            <form method="POST" action="{{ route('admin.perjalanan-dinas.destroy', $laporan) }}"
-                                                  onsubmit="return confirm('Hapus draft ini?')">
+                                            <form method="POST" action="{{ route('admin.perjalanan-dinas.destroy', $laporan) }}" data-confirm="Hapus draft ini? Tindakan ini tidak dapat dibatalkan.">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button class="rounded-lg px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">

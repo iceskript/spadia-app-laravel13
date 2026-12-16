@@ -36,6 +36,8 @@ Route::middleware('auth')->group(function () {
         ->name('notifications.read');
     Route::get('/dokumen/{dokumen}/download', [PerjalananDinasController::class, 'download_dokumen'])
         ->name('dokumen.download');
+    Route::get('/perjalanan/{id}/docx', [PerjalananDinasController::class, 'exportDocx'])
+        ->name('perjalanan.docx');
     Route::get('/perjalanan-dinas/{perjalananDina}/pdf', [PerjalananDinasController::class, 'cetak'])
         ->middleware('role:ADMIN,KEUANGAN')
         ->name('perjalanan-dinas.pdf');
@@ -69,8 +71,6 @@ Route::middleware('auth')->group(function () {
             ->name('perjalanan-dinas.update-realisasi');
         Route::post('/perjalanan-saya/{perjalananDina}/submit-verifikasi', [PerjalananDinasController::class, 'submit_verifikasi'])
             ->name('perjalanan-dinas.submit-verifikasi');
-        Route::get('/perjalanan/{id}/docx', [PerjalananDinasController::class, 'exportDocx'])
-            ->name('perjalanan.docx');
     });
 
     Route::prefix('verifikasi')->name('verifikasi.')->group(function () {

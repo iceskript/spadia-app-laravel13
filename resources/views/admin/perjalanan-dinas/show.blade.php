@@ -4,7 +4,10 @@
         <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <p class="text-sm font-medium text-slate-700">{{ $perjalananDina->no_st }}</p>
             <h2 class="mt-1 text-2xl font-bold text-slate-950">{{ $perjalananDina->perihal }}</h2>
-            <button type="button" data-open-dialog="admin-detail" class="mt-4 min-h-11 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white hover:bg-slate-700">Buka detail laporan</button>
+            <div class="mt-4 flex flex-wrap gap-3">
+                <button type="button" data-open-dialog="admin-detail" class="min-h-11 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white hover:bg-slate-700">Buka detail laporan</button>
+                <a href="{{ route('perjalanan.docx', $perjalananDina->id) }}" class="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Unduh laporan DOCX</a>
+            </div>
         </div>
     </div>
 

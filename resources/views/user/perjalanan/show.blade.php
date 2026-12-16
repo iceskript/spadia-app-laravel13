@@ -94,9 +94,9 @@
                                         @foreach ($perjalananDina->barisMatriks as $baris)
                                             <tr>
                                                 <td class="px-3 py-3 font-medium">{{ $baris->kegiatan }}</td>
-                                                <td class="px-3 py-3"><label class="sr-only" for="uh-{{ $baris->id }}">Uang harian realisasi</label><input id="uh-{{ $baris->id }}" type="number" step="0.01" min="0" name="rows[{{ $baris->id }}][uh_realisasi]" value="{{ old("rows.{$baris->id}.uh_realisasi", $baris->uh_realisasi) }}" class="min-h-10 w-32 rounded-lg border-slate-300 text-sm"></td>
-                                                <td class="px-3 py-3"><label class="sr-only" for="transport-{{ $baris->id }}">Transport realisasi</label><input id="transport-{{ $baris->id }}" type="number" step="0.01" min="0" name="rows[{{ $baris->id }}][transport_realisasi]" value="{{ old("rows.{$baris->id}.transport_realisasi", $baris->transport_realisasi) }}" class="min-h-10 w-32 rounded-lg border-slate-300 text-sm"></td>
-                                                <td class="px-3 py-3"><label class="sr-only" for="hotel-{{ $baris->id }}">Penginapan realisasi</label><input id="hotel-{{ $baris->id }}" type="number" step="0.01" min="0" name="rows[{{ $baris->id }}][penginapan_realisasi]" value="{{ old("rows.{$baris->id}.penginapan_realisasi", $baris->penginapan_realisasi) }}" class="min-h-10 w-32 rounded-lg border-slate-300 text-sm"></td>
+                                                <td class="px-3 py-3"><label class="sr-only" for="uh-{{ $baris->id }}">Uang harian realisasi</label><input id="uh-{{ $baris->id }}" type="text" inputmode="numeric" data-currency-input name="rows[{{ $baris->id }}][uh_realisasi]" value="{{ old("rows.{$baris->id}.uh_realisasi", $baris->uh_realisasi) }}" class="min-h-10 w-32 rounded-lg border-slate-300 text-sm"></td>
+                                                <td class="px-3 py-3"><label class="sr-only" for="transport-{{ $baris->id }}">Transport realisasi</label><input id="transport-{{ $baris->id }}" type="text" inputmode="numeric" data-currency-input name="rows[{{ $baris->id }}][transport_realisasi]" value="{{ old("rows.{$baris->id}.transport_realisasi", $baris->transport_realisasi) }}" class="min-h-10 w-32 rounded-lg border-slate-300 text-sm"></td>
+                                                <td class="px-3 py-3"><label class="sr-only" for="hotel-{{ $baris->id }}">Penginapan realisasi</label><input id="hotel-{{ $baris->id }}" type="text" inputmode="numeric" data-currency-input name="rows[{{ $baris->id }}][penginapan_realisasi]" value="{{ old("rows.{$baris->id}.penginapan_realisasi", $baris->penginapan_realisasi) }}" class="min-h-10 w-32 rounded-lg border-slate-300 text-sm"></td>
                                                 <td class="px-3 py-3"><label class="sr-only" for="catatan-{{ $baris->id }}">Catatan realisasi</label><input id="catatan-{{ $baris->id }}" name="rows[{{ $baris->id }}][catatan_realisasi]" value="{{ old("rows.{$baris->id}.catatan_realisasi", $baris->catatan_realisasi) }}" class="min-h-10 w-40 rounded-lg border-slate-300 text-sm"></td>
                                             </tr>
                                         @endforeach
@@ -104,29 +104,19 @@
                                 </table>
                             </div>
 
-                            <div x-data="{ uploads: [], addUpload() { this.uploads.push({ key: Date.now() + Math.random() }); } }" class="rounded-xl border border-slate-200 p-4">
+                            <div class="rounded-xl border border-slate-200 p-4">
                                 <div class="flex flex-wrap items-center justify-between gap-3">
                                     <div>
                                         <h3 class="font-semibold text-slate-900">Unggah bukti</h3>
                                         <p class="mt-1 text-xs text-slate-500">JPG, JPEG, PNG, PDF; DOCX untuk SPPD. Maksimal 5 MB per berkas.</p>
                                     </div>
-                                    <button type="button" @click="addUpload()" class="min-h-10 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">+ Tambah berkas</button>
+                                    <span class="text-xs font-semibold text-red-600">* Wajib</span>
                                 </div>
-                                <template x-for="(upload, index) in uploads" :key="upload.key">
-                                    <div class="mt-3 grid gap-3 rounded-lg bg-slate-50 p-3 sm:grid-cols-[12rem_1fr_auto]">
-                                        <label class="sr-only" :for="`jenis-${index}`">Jenis bukti</label>
-                                        <select :id="`jenis-${index}`" :name="`dokumen[${index}][jenis]`" class="min-h-11 rounded-lg border-slate-300 text-sm">
-                                            <option value="">Pilih jenis</option>
-                                            <option value="BILL_HOTEL">Bill hotel</option>
-                                            <option value="TIKET">Tiket</option>
-                                            <option value="SPPD_BERTTD">SPPD bertanda tangan</option>
-                                            <option value="FOTO">Foto</option>
-                                        </select>
-                                        <label class="sr-only" :for="`file-${index}`">Pilih file bukti</label>
-                                        <input :id="`file-${index}`" :name="`dokumen[${index}][file]`" type="file" accept=".jpg,.jpeg,.png,.pdf,.docx" class="min-h-11 w-full rounded-lg border border-slate-300 bg-white text-sm">
-                                        <button type="button" @click="uploads.splice(index, 1)" class="min-h-11 rounded-lg px-3 text-sm font-semibold text-red-700 hover:bg-red-50">Hapus</button>
-                                    </div>
-                                </template>
+                                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                                    @foreach ([['Bill hotel', 'BILL_HOTEL'], ['Tiket perjalanan', 'TIKET'], ['SPPD bertanda tangan', 'SPPD_BERTTD'], ['Foto kegiatan', 'FOTO']] as $index => [$label, $kind])
+                                        <div class="rounded-lg bg-slate-50 p-3"><input type="hidden" name="dokumen[{{ $index }}][jenis]" value="{{ $kind }}"><label for="user-dokumen-{{ $index }}" class="mb-1.5 block text-sm font-medium text-slate-700">{{ $label }} <span class="text-red-600">*</span></label><input id="user-dokumen-{{ $index }}" name="dokumen[{{ $index }}][file]" type="file" required accept=".jpg,.jpeg,.png,.pdf,.docx" class="min-h-11 w-full rounded-lg border border-slate-300 bg-white text-sm"></div>
+                                    @endforeach
+                                </div>
                                 <ul class="mt-4 space-y-2">
                                     @foreach ($perjalananDina->dokumen as $dokumen)
                                         <li class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm">
@@ -139,7 +129,7 @@
                             </div>
                         </form>
 
-                        <form method="POST" action="{{ route('perjalanan-dinas.submit-verifikasi', $perjalananDina) }}" class="mt-4 border-t border-slate-200 pt-4">
+                        <form method="POST" action="{{ route('perjalanan-dinas.submit-verifikasi', $perjalananDina) }}" class="mt-4 border-t border-slate-200 pt-4" data-confirm="Ajukan laporan ini untuk diverifikasi oleh bagian Keuangan?">
                             @csrf
                             <p class="mb-3 text-sm text-slate-600">Pastikan sudah ada minimal satu bukti sebelum mengajukan verifikasi.</p>
                             <button type="submit" class="min-h-11 rounded-xl bg-emerald-700 px-5 text-sm font-semibold text-white hover:bg-emerald-800">

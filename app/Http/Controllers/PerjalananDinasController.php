@@ -410,7 +410,11 @@ class PerjalananDinasController extends Controller
     {
         $perjalanan = PerjalananDinas::with(['pelaksana', 'barisMatriks.kodeAnggaran'])
             ->findOrFail($id);
-        abort_unless($perjalanan->pelaksana_id === auth()->id(), 403);
+        abort_unless(
+            in_array(auth()->user()->role, [UserRole::ADMIN, UserRole::KEUANGAN], true)
+                || $perjalanan->pelaksana_id === auth()->id(),
+            403,
+        );
 
         $phpWord = new PhpWord;
         $phpWord->setDefaultFontName('Times New Roman');

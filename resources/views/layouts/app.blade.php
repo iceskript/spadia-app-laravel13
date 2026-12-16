@@ -141,5 +141,11 @@
                  class="fixed inset-0 z-40 bg-slate-950/50 sm:hidden"
                  @click="sidebarOpen = false"></div>
         </div>
+        <dialog id="confirm-dialog" class="w-[min(92vw,28rem)] rounded-2xl border-0 p-0 shadow-2xl" aria-labelledby="confirm-dialog-title">
+            <div class="space-y-5 p-6">
+                <div><h2 id="confirm-dialog-title" class="text-lg font-bold text-slate-900">Konfirmasi tindakan</h2><p id="confirm-dialog-message" class="mt-2 text-sm leading-6 text-slate-600"></p></div>
+                <div class="flex justify-end gap-3"><button type="button" data-confirm-cancel class="min-h-11 rounded-xl border border-slate-300 px-4 text-sm font-semibold text-slate-700">Tidak</button><button type="button" data-confirm-accept class="min-h-11 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white">Ya, lanjutkan</button></div>
+            </div>
+        </dialog>
     </body>
 </html>
